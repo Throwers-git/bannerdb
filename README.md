@@ -1,7 +1,8 @@
+# What is this?
 BannerDB is a Minecraft Fabric mod for managing banners, currently supporting 26.3.
 
-How to use:
-  Commands:
+# How to use?
+## Commands:
     /bdb add <Name> - Adds held banner to library.
     /bdb list - Show a menu with all banners in your library.
     /bdb letter - Generate letter banners.
