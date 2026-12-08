@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "bannerdb",
+	"version": "${version}",
+	"name": "Banner DB",
+	"description": "BannerDB is a client-sided mod for storing, loading and managing banners.",
+	"authors": [
+		"SeaThrower87216"
+	],
+	"contact": {
+		"homepage": "TODO: insert modrinth link",
+		"sources": "https://github.com/Throwers-git/bannerdb"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/bannerdb/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"banner.db.BannerDB"
+		],
+		"client": [
+			"banner.db.client.BannerDBClient"
+		]
+	},
+	"mixins": [
+		"bannerdb.mixins.json",
+		{
+			"config": "bannerdb.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
