@@ -21,7 +21,10 @@ import java.io.IOException;
 public class BannerDBClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-        if(!new File("config/bannerdb/colorable_letters").exists()) {DefaultConfig.write_letter_file();}
+		Path tmp = Paths.get("config/bannerdb/");
+		if(!Files.exists(tmp)) {File directory = new File(tmp.toUri());directory.mkdir();}
+		tmp = Paths.get("config/bannerdb/colored_letters");
+		if(!Files.exists(tmp)) {DefaultConfig.write_letter_file();}
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext) -> {
                 dispatcher.register(ClientCommands.literal("bdb")
                         .then(ClientCommands.literal("add").then(ClientCommands.argument("Name", StringArgumentType.greedyString()).executes(ctx -> {
