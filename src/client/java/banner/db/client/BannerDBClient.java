@@ -17,14 +17,20 @@ import net.minecraft.network.chat.Component;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class BannerDBClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		Path tmp = Paths.get("config/bannerdb/");
-		if(!Files.exists(tmp)) {File directory = new File(tmp.toUri());directory.mkdir();}
-		tmp = Paths.get("config/bannerdb/colored_letters");
-		if(!Files.exists(tmp)) {DefaultConfig.write_letter_file();}
+        Path tmp = Paths.get("config/bannerdb/");
+        if(!Files.exists(tmp)) {File directory = new File(tmp.toUri());directory.mkdir();}
+        if(!DefaultConfig.check_version()) {
+            DefaultConfig.write_letter_file();
+            DefaultConfig.write_vanilla_letter_file();
+            DefaultConfig.write_version();
+        }
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, commandBuildContext) -> {
                 dispatcher.register(ClientCommands.literal("bdb")
                         .then(ClientCommands.literal("add").then(ClientCommands.argument("Name", StringArgumentType.greedyString()).executes(ctx -> {

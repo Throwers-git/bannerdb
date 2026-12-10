@@ -22,20 +22,21 @@ public class LetterGenScreen extends Screen {
         Button[] second_selector = new Button[16];
         EditBox textwidget;
 
-        int width = Minecraft.getInstance().getWindow().getGuiScaledHeight();
-        int button_width = width/2/16;
+        int width = Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        int height = Minecraft.getInstance().getWindow().getGuiScaledHeight();
+        int button_width = (int) (width/2/16);
         for (int i = 0; i < 16; i++) {
             int finalI = i;
             Button tmp_selector_1_button = Button.builder(Component.literal("█").withColor(this.color_hex[finalI]), (btn) -> {
                 this.firstcolor = finalI;
                 for (int j = 0; j < first_selector.length; j++) first_selector[j].active = true;
                 first_selector[finalI].active = false;
-            }).bounds((width/2)+(i* button_width),0, button_width, button_width).build();
+            }).bounds(width/4+(i*button_width),(int) (height/2-(button_width*2.5)), button_width, button_width).build();
             Button tmp_selector_2_button = Button.builder(Component.literal("█").withColor(this.color_hex[finalI]), (btn) -> {
                 this.secondcolor = finalI;
                 for (int j = 0; j < second_selector.length; j++) second_selector[j].active = true;
                 second_selector[finalI].active = false;
-            }).bounds((width/2)+(i* button_width), button_width, button_width, button_width).build();
+            }).bounds(width/4+(i*button_width), (int) (height/2-(button_width*1.5)), button_width, button_width).build();
             this.addRenderableWidget(tmp_selector_1_button);
             this.addRenderableWidget(tmp_selector_2_button);
             first_selector[i] = tmp_selector_1_button;
@@ -43,13 +44,18 @@ public class LetterGenScreen extends Screen {
         }
         first_selector[0].active = false;
         second_selector[3].active = false;
-        textwidget = new EditBox(Minecraft.getInstance().font, width/2, button_width *2, button_width *16, button_width, Component.literal("Text here"));
+        textwidget = new EditBox(Minecraft.getInstance().font, width/4, (int) (height/2-(button_width*0.5)), button_width*16, button_width, Component.literal("Text here"));
         this.addRenderableWidget(textwidget);
-        this.addRenderableWidget(Button.builder(Component.literal("Get banners!"), (btn) -> {
+        this.addRenderableWidget(Button.builder(Component.literal("Get creative banners!"), (btn) -> {
             for (char character : textwidget.getValue().toUpperCase().toCharArray()) {
-                GetCommand.letter_to_banner(character, String.format("%s",this.firstcolor+1), String.format("%s",this.secondcolor+1));
+                GetCommand.letter_to_banner(character, String.format("%s",this.firstcolor+1), String.format("%s",this.secondcolor+1), "config/bannerdb/colorable_letters");
             }
-        }).bounds(width/2+(width/4), button_width *3, button_width *8, button_width).build());
+        }).bounds(width/2-(4*button_width), (int) (height/2+(button_width*0.5)), button_width *8, button_width).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Get survival banners!"), (btn) -> {
+            for (char character : textwidget.getValue().toUpperCase().toCharArray()) {
+                GetCommand.letter_to_banner(character, String.format("%s",this.firstcolor+1), String.format("%s",this.secondcolor+1), "config/bannerdb/survival_colorable_letters");
+            }
+        }).bounds(width/2-(4*button_width), (int) (height/2+(button_width*1.5)), button_width *8, button_width).build());
     }
 
     @Override

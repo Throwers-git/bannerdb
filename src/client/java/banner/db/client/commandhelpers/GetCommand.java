@@ -83,18 +83,19 @@ public class GetCommand {
             i++;
         }
         item.set(DataComponents.BANNER_PATTERNS, builder.build());
-        item.set(DataComponents.ITEM_NAME, Component.literal(name));
+        if(separated_value.length > 13) item.set(DataComponents.ITEM_NAME, Component.literal(name+"     /!\\ NOT SURVIVAL FRIENDLY"));
+        else item.set(DataComponents.ITEM_NAME, Component.literal(name));
         return item;
     }
 
-    public static void letter_to_banner(char in, String BG, String FG) {
-        char[] all_characters = get_data_from_line(0, "config/bannerdb/colorable_letters").toCharArray();
+    public static void letter_to_banner(char in, String BG, String FG, String file) {
+        char[] all_characters = get_data_from_line(0, file).toCharArray();
         int index = 0;
         for (char ch : all_characters) {
             if (ch == in) break;
             index++;
         }
-        String line_data = get_data_from_line(index+1, "config/bannerdb/colorable_letters").replace("B",BG).replace("A",FG);
+        String line_data = get_data_from_line(index+1, file).replace("B",BG).replace("A",FG);
 
         ItemStack item = parse_and_build(line_data, String.valueOf(in));
 
